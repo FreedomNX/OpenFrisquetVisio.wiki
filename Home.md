@@ -111,7 +111,7 @@ Ce travail est le fruit de la communauté [HACF](https://forum.hacf.fr) :
 - **@Burn** - Documentation des trames et premier code fonctionnel
 - **@Freedom** - Projet HeltecFrisquetHA complet
 - **@0xd33d33** - Implémentation Frisquet Connect
-- **@jnilo** - Mise à jour du Wiki de @Burn
+- **@jnilo** - Analyse des trames Connect
 - **@dgeppert** - Tests avec RF69 et intégration PyScript
 - **@corti23** - Solution ESPHome pour anciennes chaudières
 - **@Spanky, @haribo77, @Gib, @FabAng** - Contributions et tests
@@ -119,4 +119,3 @@ Ce travail est le fruit de la communauté [HACF](https://forum.hacf.fr) :
 ---
 
 *Dernière mise à jour : Janvier 2026*
-
