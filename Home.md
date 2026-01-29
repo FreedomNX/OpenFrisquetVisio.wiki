@@ -73,4 +73,4 @@ Ce wiki sert de point d'entrée pour comprendre:
 - **Logs**: consultation et filtrage.
 - **Trames radio**: visualisation des trames et envoi manuel (debug).
 - **Mémoire chaudière**: lecture / scan d'adresses (debug).
-- **Flash initial**: procédure USB pour flasher un Heltec (voir `flash-heltec.md`).
+- **Installation**: matériel nécessaire + flash initial (voir `Installation.md`).

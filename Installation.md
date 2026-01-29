@@ -1,8 +1,38 @@
-# Flash initial du Heltec (USB)
+# Installation
+
+Ce guide regroupe le matériel nécessaire et la procédure de flash initial du Heltec.
+
+## Matériel nécessaire
+
+### Carte principale
+
+- **Heltec ESP32 WiFi LoRa 32 (SX1262)**  
+  Module radio SX1262 obligatoire pour la compatibilité Frisquet.
+
+### Capteurs (optionnels)
+
+- **DS18B20** (sonde extérieure)  
+  Lecture locale de la température extérieure.
+- **Résistance 4,7 kΩ**  
+  Pull-up entre VCC et DATA pour la DS18B20.
+
+### Câblage recommandé (DS18B20)
+
+- **VCC** -> 3.3 V
+- **GND** -> GND
+- **DATA** -> GPIO 33 (par défaut)
+- **Résistance 4,7 kΩ** entre VCC et DATA
+
+### Outils utiles
+
+- **Câble USB** pour flasher et déboguer.
+- **Breadboard / Dupont** pour prototypage rapide.
+
+## Flash initial du Heltec (USB)
 
 Ce guide explique comment flasher un Heltec ESP32 (SX1262) pour la toute première fois via USB.
 
-## Prérequis
+### Prérequis
 
 - Câble USB **données** (pas uniquement charge).
 - Le binaire du firmware (ex: `firmware.bin`, `factory.bin`, etc.).
@@ -11,7 +41,7 @@ Ce guide explique comment flasher un Heltec ESP32 (SX1262) pour la toute premiè
   - ou **esptool.py** en ligne de commande.
   - via un outil en ligne comme https://esptool.spacehuhn.com
 
-## 1) Brancher la carte en USB
+### 1) Brancher la carte en USB
 
 1. Branchez la carte au PC via USB.
 2. Vérifiez qu'un **port série** apparaît :
@@ -21,7 +51,7 @@ Ce guide explique comment flasher un Heltec ESP32 (SX1262) pour la toute premiè
 
 Si aucun port n'apparaît, installez le **driver USB‑série** recommandé par Heltec pour votre modèle.
 
-## 2) Mettre la carte en mode bootloader (si nécessaire)
+### 2) Mettre la carte en mode bootloader (si nécessaire)
 
 Certaines cartes entrent en flash automatiquement. Sinon :
 
@@ -31,15 +61,15 @@ Certaines cartes entrent en flash automatiquement. Sinon :
 
 La carte est alors en mode flash.
 
-## 3) Flasher le firmware
+### 3) Flasher le firmware
 
-### Option A — PlatformIO / Arduino IDE
+#### Option A — PlatformIO / Arduino IDE
 
 1. Ouvrez le projet firmware.
 2. Sélectionnez la carte **Heltec** appropriée.
 3. Lancez l'upload.
 
-### Option B — esptool.py
+#### Option B — esptool.py
 
 Utilisez un port série et le binaire fourni :
 
@@ -52,13 +82,13 @@ Notes :
 - L'adresse `0x0` est courante pour un binaire "factory", mais peut varier.
 - Si le firmware précise un **chip** (ex: `esp32`, `esp32s3`), ajoutez `--chip`.
 
-## 4) Vérifier le boot
+### 4) Vérifier le boot
 
 Après flash :
 1. Débranchez/rebranchez la carte.
 2. Ouvrez un moniteur série (115200 baud par défaut) pour vérifier les logs.
 
-## Dépannage rapide
+### Dépannage rapide
 
 - **Pas de port série** : changer de câble, de port USB, installer le driver.
 - **Erreur de synchro** : refaire la séquence BOOT/RESET.
