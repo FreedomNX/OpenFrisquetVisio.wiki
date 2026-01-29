@@ -49,7 +49,7 @@ Ce guide explique comment flasher un Heltec ESP32 (SX1262) pour la toute premiè
    - Windows : `COMx`
    - Linux : `/dev/ttyUSB*` ou `/dev/ttyACM*`
 
-Si aucun port n'apparaît, installez le **driver USB‑série** recommandé par Heltec pour votre modèle.
+Si aucun port n'apparaît, installez le **[CP210x USB driver](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads)** recommandé par Heltec pour votre modèle.
 
 ### 2) Mettre la carte en mode bootloader (si nécessaire)
 
