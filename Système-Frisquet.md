@@ -153,13 +153,13 @@ Structure : `header (6) + adrEcr (2) + lenEcr (2) + lenData (1) + data (N)`
 
 #### Trame d'association (0x41)
 
-Structure : `header (6) + networkID (4)`  
-Pas de champ longueur.
+Structure : `header (6) + lenData (1) + networkID (4)`  
 
 | Byte | Champ       | Taille | Exemple |
 |------|-------------|--------|---------|
 | 0-5  | Header      | 6      | 7E 80 00 01 01 41 |
-| 6-9  | NetworkID   | 4      | 0xAA 0xBB 0xCC 0xDD |
+| 6    | lenData     | 1      | 0x04    |
+| 7-10 | NetworkID   | 4      | 0xAA 0xBB 0xCC 0xDD |
 
 ### Outils de diagnostic
 
