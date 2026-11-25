@@ -1,76 +1,34 @@
-# Wiki - Accueil
+# Bienvenue sur le wiki OpenFrisquetVisio
 
-Bienvenue sur le wiki du projet **Frisquet Connect (ESP32 SX1262)**.
+OpenFrisquetVisio relie une installation Frisquet à votre réseau local. Un ESP32 échange avec la chaudière par radio, affiche les informations dans son portail web et les transmet à Home Assistant par MQTT.
 
-Ce wiki sert de point d'entrée pour comprendre:
-- Le but du projet et ses cas d'usage.
-- L'architecture générale (radio, MQTT, portail web).
-- Les données exposées (capteurs, modes, zones).
-- Les modes de fonctionnement (actif / passif).
+Vous pouvez garder vos équipements Frisquet, remplacer une box Connect, émuler un satellite d’ambiance ou fournir une température extérieure. Le bon réglage dépend surtout de ce que vous avez déjà installé.
 
-## Objectif du projet
+## Par où commencer ?
 
-Émuler un module Frisquet Connect avec un ESP32 Heltec (SX1262) pour:
-- dialoguer avec la chaudière via radio,
-- publier les données vers Home Assistant via MQTT,
-- proposer un portail web de configuration.
+1. [Choisissez les modules à conserver ou à remplacer](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Choisir-son-mode).
+2. [Préparez la carte et faites le premier flash USB](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Installation).
+3. [Connectez la passerelle au Wi-Fi et à MQTT](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Configuration).
+4. [Récupérez le NetworkID ou associez les modules virtuels](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Associations).
+5. [Retrouvez vos équipements dans Home Assistant](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Home-Assistant).
 
-## Architecture (vue d'ensemble)
+Si la passerelle fonctionne déjà, passez directement à la [programmation du chauffage](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Programmation), à la [sonde extérieure](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Sonde-exterieure) ou au [suivi des consommations](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Consommations).
 
-- **Radio SX1262**: écoute et émission de trames Frisquet.
-- **Gestionnaire Frisquet**: routage des trames, logique Connect/Sonde/Satellites.
-- **MQTT**: publication des états et commandes (auto-discovery HA).
-- **Portail web**: configuration WiFi/MQTT, associations, logs, outils.
+## Ce que vous pourrez consulter
 
-## Modes de fonctionnement
+Selon votre chaudière et les modes activés, le portail et Home Assistant affichent les températures, les consignes des trois zones, les modes de chauffage, l’eau chaude sanitaire, la pression, l’activité de la chaudière et les consommations. Les commandes disponibles dépendent elles aussi des modules choisis.
 
-- **Mode Connect actif**: le module envoie des requêtes à la chaudière et lit les réponses.
-- **Mode Connect passif**: le module n'envoie aucune trame, il écoute les réponses de la chaudière aux requêtes d'une box Connect déjà installée.
-- **Mode Satellite**: le module se comporte comme un satellite (ou remplace un satellite physique) pour piloter une zone.
-- **Mode Sonde extérieure**: lecture réelle via DS18B20 ou virtuelle via MQTT.
+Une information inconnue ne signifie pas forcément une panne : en écoute passive, il faut attendre que l’équipement d’origine échange cette information. Toutes les chaudières n’exposent pas les mêmes mesures.
 
-## Données récupérées (exemples)
+## Pour la suite
 
-### Chaudière / Connect
-- Température ECS (eau chaude sanitaire)
-- Température corps de chauffe (CDC)
-- Température extérieure
-- Pression circuit (bar)
-- Consommation gaz ECS et chauffage
-- Mode ECS (Max, Eco, Eco Horaires, Eco+, Eco+ Horaires, Stop)
+| Votre besoin | La page à ouvrir |
+| --- | --- |
+| Comprendre actif, passif, physique et virtuel | [Choisir son mode](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Choisir-son-mode) |
+| Installer une nouvelle version | [Mises à jour](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Mises-a-jour) |
+| Utiliser le bouton et l’écran du Heltec V3 | [Écran Heltec V3](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Ecran-Heltec-V3) |
+| Trouver pourquoi une mesure ou une commande manque | [Dépannage](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Depannage) |
+| Comprendre les échanges radio | [Système Frisquet](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Système-Frisquet) |
+| Compiler et contribuer au projet | [Développement](https://github.com/FreedomNX/OpenFrisquetVisio/wiki/Developpement) |
 
-### Zones 1/2/3
-- Température départ eau
-- Température ambiante (si source Connect)
-- Température consigne
-- Mode de zone (Auto, Confort, Réduit, Hors Gel)
-- Consignes Confort / Réduit / Hors Gel
-- Boost de consigne (si satellite / mode virtuel)
-
-### Sonde extérieure
-- Température extérieure via DS18B20 ou via MQTT (mode virtuel)
-
-## Fonctionnement Satellite
-
-- **Physique**: écoute les trames et permet d'écraser la consigne envoyée par le satellite.
-- **Virtuel (remplacement)**: remplace complètement le satellite physique pour une zone.
-- **Zones**: chaque zone peut être activée indépendamment (Z1/Z2/Z3) et liée à un satellite.
-
-## Fonctionnement Sonde extérieure
-
-- **DS18B20**: lecture locale (GPIO 33 par défaut).
-- **MQTT**: réception de la température extérieure depuis Home Assistant ou un capteur météo.
-- **Publication**: la température est publiée sur MQTT pour intégration HA.
-
-## Données d'identification
-
-- **NetworkID**: identifiant radio (format AA:BB:CC:DD).
-- **ID Association**: associé lors des procédures d'association Connect/Sonde/Satellite.
-
-## Outils et pages utiles
-
-- **Portail**: configuration WiFi/MQTT, options Frisquet, associations.
-- **Logs**: consultation et filtrage.
-- **Trames radio**: visualisation des trames et envoi manuel (debug).
-- **Mémoire chaudière**: lecture / scan d'adresses (debug).
-- **Installation**: matériel nécessaire + flash initial (voir `Installation.md`).
+OpenFrisquetVisio est un projet indépendant, sans affiliation avec Frisquet. Les observations du protocole radio évoluent avec les retours d’utilisation.
